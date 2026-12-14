@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第七課：高第的魔法建築｜課文複習・上半部複習・考試測驗</title>
+  <style>
+    :root {
+      --bg-warm: #faf6ef;
+      --card-bg: #ffffff;
+      --ink-main: #23272f;
+      --ink-muted: #5f6672;
+      --accent-gaudi: #d96b27;
+      --accent-gaudi-dark: #b35116;
+      --accent-teal: #1f7a78;
+      --accent-teal-soft: rgba(31, 122, 120, 0.11);
+      --accent-gold: #e09f1f;
+      --ok-bg: #eaf7ee;
+      --ok-border: #2e8b57;
+      --ok-text: #1b5e38;
+      --err-bg: #fdeeee;
+      --err-border: #d64545;
+      --err-text: #9b1c1c;
+      --border-soft: #e6dfd3;
+      --shadow-card: 0 10px 28px rgba(45, 34, 20, 0.07);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(224, 159, 31, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(31, 122, 120, 0.12), transparent 38%),
+        var(--bg-warm);
+      color: var(--ink-main);
+      line-height: 1.65;
+      padding: 20px 14px 68px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* 頂部摩賽克風格標題區 */
+    .hero {
+      background: linear-gradient(135deg, #2d3a4b 0%, #1f4e5f 58%, #b85622 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px 24px 22px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 7px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f4b41a 0 18px,
+        #2ec4b6 18px 36px,
+        #ff6b6b 36px 54px,
+        #4ea8de 54px 72px
+      );
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      font-weight: 700;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.96rem;
+    }
+
+    /* 三分頁切換列 */
+    .tab-nav {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #efe9de;
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--ink-muted);
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--accent-gaudi-dark);
+      box-shadow: 0 4px 12px rgba(35, 39, 47, 0.08);
+    }
+
+    .tab-panel {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* 通用卡片與區塊標題 */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .hint-chip {
+      font-size: 0.84rem;
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .soul-banner {
+      background: #fff8ee;
+      border: 1px solid #f2dfb9;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .soul-banner strong {
+      color: var(--accent-gaudi-dark);
+    }
+
+    /* 脈絡步驟 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+    }
+
+    .flow-box {
+      background: #fbf9f5;
+      border: 1px solid #e7e0d3;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .flow-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent-teal);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .flow-box h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+    }
+
+    .flow-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* 四大建築互動卡（含照片） */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .arch-card {
+      background: #fbf9f5;
+      border: 1.5px solid #e2d9c8;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gaudi);
+      background: #fffaf5;
+    }
+
+    .arch-card.revealed {
+      background: #ffffff;
+      border-color: var(--accent-teal);
+    }
+
+    .arch-photo {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      background: #e9e2d5;
+    }
+
+    .arch-body {
+      padding: 14px 15px 15px;
+    }
+
+    .arch-name {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--accent-gaudi-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .arch-tag {
+      font-size: 0.76rem;
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .arch-clue {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .arch-detail {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #d8cebe;
+      font-size: 0.92rem;
+      color: var(--ink-main);
+    }
+
+    .arch-card.revealed .arch-detail {
+      display: block;
+    }
+
+    /* 四大建築特色配對互動區 */
+    .match-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: #fbf9f5;
+      border: 1px solid #e6dfd3;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+
+    .match-status {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+    }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+    }
+
+    .match-col-title {
+      margin: 0 0 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .match-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .match-btn {
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      background: #fbf9f5;
+      border: 1.5px solid #dcd3c2;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink-main);
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-btn:hover:not(:disabled) {
+      border-color: var(--accent-gaudi);
+      background: #fff7f1;
+    }
+
+    .match-btn.selected {
+      border-color: var(--accent-gaudi);
+      background: #ffefe4;
+      box-shadow: inset 0 0 0 1px var(--accent-gaudi);
+    }
+
+    .match-btn.matched {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      cursor: default;
+    }
+
+    .match-btn.shake {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .match-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(46, 139, 87, 0.14);
+      color: var(--ok-text);
+      white-space: nowrap;
+    }
+
+    .match-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: #f5f2ec;
+      color: var(--ink-main);
+    }
+
+    .match-feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .match-feedback.err {
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    /* 生字辨析互動區 */
+    .char-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .char-pill {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1.5px solid #dcd3c2;
+      background: #fbf9f5;
+      color: var(--ink-main);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .char-pill.active {
+      background: var(--accent-gaudi);
+      border-color: var(--accent-gaudi);
+      color: #fff;
+    }
+
+    .char-detail-box {
+      background: #fbf9f5;
+      border: 1px solid #e5ddd0;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .char-detail-box h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--accent-teal);
+    }
+
+    .char-detail-box p {
+      margin: 4px 0;
+    }
+
+    /* 快問快答互動區共用樣式 */
+    .drill-box {
+      background: #fffaf3;
+      border: 1.5px solid #ead9bc;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .drill-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .drill-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--accent-gaudi-dark);
+    }
+
+    .drill-score {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .drill-card {
+      background: #ffffff;
+      border: 1px solid #e6dfd3;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .drill-card:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .drill-q {
+      margin: 0 0 9px;
+      font-weight: 700;
+      font-size: 0.97rem;
+    }
+
+    .drill-type {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-gaudi-dark);
+      background: #ffefe4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .drill-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drill-opt-btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1.5px solid #d9d0c1;
+      background: #fbf9f5;
+      color: var(--ink-main);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .drill-opt-btn:hover {
+      border-color: var(--accent-gaudi);
+    }
+
+    .drill-opt-btn.picked-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .drill-opt-btn.picked-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .drill-opt-btn.show-ans {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .drill-exp {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      background: #f4f7f7;
+      color: var(--ink-main);
+    }
+
+    .drill-exp.show {
+      display: block;
+    }
+
+    /* 雙欄重點 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .mini-box {
+      background: #fbf9f5;
+      border: 1px solid #e6dfd3;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .mini-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--accent-gaudi-dark);
+    }
+
+    .mini-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .mini-box li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* 暖身隨堂測驗 */
+    .warmup-item {
+      background: #fbf9f5;
+      border: 1px solid #e6dfd3;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .warmup-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .warmup-q {
+      font-weight: 700;
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .warmup-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .warmup-btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1.5px solid #d7cec0;
+      background: #fff;
+      color: var(--ink-main);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .warmup-btn:hover {
+      border-color: var(--accent-teal);
+    }
+
+    .warmup-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .warmup-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .warmup-note {
+      display: none;
+      margin-top: 8px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #eef6f5;
+      color: var(--ink-main);
+    }
+
+    .warmup-note.show {
+      display: block;
+    }
+
+    /* 分頁引導條 */
+    .cta-quiz-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(120deg, #fff6ea, #eef8f7);
+      border: 1.5px solid #cde2df;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    /* 測驗分頁樣式 */
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .progress-wrap {
+      flex: 1 1 240px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #ece6da;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-gaudi));
+      transition: width 0.28s ease;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button.action-btn {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    button.action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-gaudi);
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.96rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-gaudi-dark);
+    }
+
+    .btn-secondary {
+      background: #f1ece2;
+      color: var(--ink-main);
+      padding: 10px 14px;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background: #e5ddd0;
+    }
+
+    .btn-secondary.active {
+      background: var(--accent-teal);
+      color: #fff;
+    }
+
+    .score-card {
+      display: none;
+      margin-top: 16px;
+      background: var(--card-bg);
+      border: 2px solid var(--accent-teal);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .score-card.show {
+      display: block;
+    }
+
+    .score-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .score-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent-gaudi);
+      line-height: 1.1;
+    }
+
+    .score-num span {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .score-msg {
+      margin: 6px 0 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+    }
+
+    .score-sub {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .quiz-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .q-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-card.is-correct {
+      border-color: var(--ok-border);
+    }
+
+    .q-card.is-wrong {
+      border-color: var(--err-border);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-cat {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .q-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 13px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      font-family: inherit;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      background: #fbf9f5;
+      border: 1.5px solid #dfd7c8;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.96rem;
+      color: var(--ink-main);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--accent-gaudi);
+      background: #fff7f1;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--accent-gaudi);
+      background: #ffefe4;
+      box-shadow: inset 0 0 0 1px var(--accent-gaudi);
+    }
+
+    .opt-btn.correct-choice {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong-choice {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+
+    .opt-tag {
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 13px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .explanation.ok {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .explanation.err {
+      background: var(--err-bg);
+      border-left: 4px solid var(--err-border);
+      color: var(--err-text);
+    }
+
+    .bottom-submit {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-submit-lg {
+      background: linear-gradient(135deg, var(--accent-gaudi), #c44d19);
+      color: #fff;
+      padding: 13px 26px;
+      font-size: 1.03rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(217, 107, 39, 0.25);
+    }
+
+    @media (max-width: 680px) {
+      .tab-nav {
+        grid-template-columns: 1fr;
+      }
+      .match-board {
+        grid-template-columns: 1fr;
+      }
+      .section-card, .q-card {
+        padding: 16px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">第七課・期末考三分頁互動學習</div>
+      <h1>高第的魔法建築</h1>
+      <p>自由切換「<strong>課文複習</strong>」、「<strong>上半部複習</strong>」與「<strong>考試測驗</strong>」三個分頁，循序完成期末考準備！</p>
+    </header>
+
+    <nav class="tab-nav" role="tablist" aria-label="學習與測驗分頁">
+      <button type="button" class="tab-btn active" id="tab-text-review" role="tab" aria-selected="true" onclick="switchTab('text-review')">
+        <span>📘 課文複習</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-upper-review" role="tab" aria-selected="false" onclick="switchTab('upper-review')">
+        <span>📖 上半部複習</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-quiz" role="tab" aria-selected="false" onclick="switchTab('quiz')">
+        <span>✏️ 考試測驗（20 題）</span>
+      </button>
+    </nav>
+
+    <!-- 分頁一：課文複習 -->
+    <section class="tab-panel active" id="panel-text-review" role="tabpanel" aria-labelledby="tab-text-review">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">一、課文大意與結構脈絡</h2>
+          <span class="hint-chip">完整課文重點</span>
+        </div>
+        <div class="soul-banner">
+          <strong>課文主旨：</strong>透過走訪高第在巴塞隆納的奇幻建築，看見他從<strong>大自然</strong>獲得靈感、運用<strong>圓弧流動曲線</strong>創作的巧思，不僅喜愛他的<strong>奇思妙想</strong>，更敬佩他對建築作品的<strong>投入與堅持</strong>。
+        </div>
+        <div class="flow-steps">
+          <div class="flow-box">
+            <span class="flow-num">第 1 段・引言</span>
+            <h3>實現童年夢想</h3>
+            <p>來到巴塞隆納看見奇思妙想，展開奇妙建築之旅。</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-num">第 2 段・靈感</span>
+            <h3>取法自然曲線</h3>
+            <p>觀察樹木、貝殼、海浪與昆蟲翅膀，畫出流動線條。</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-num">第 3～5 段・巡禮</span>
+            <h3>四大經典建築</h3>
+            <p>依序介紹米拉之家、巴特羅之家、奎爾公園與聖家堂。</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-num">第 6 段・結尾</span>
+            <h3>創意與堅持</h3>
+            <p>讚嘆想像力之餘，更感動於高第對作品的投入與堅持。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">二、四大經典建築對照卡</h2>
+          <span class="hint-chip">看照片＋點卡片看比喻</span>
+        </div>
+        <div class="arch-grid" id="archGridText"></div>
+      </div>
+
+      <!-- 四大建築特色配對練習互動區 -->
+      <div class="section-card" id="matchPracticeCard">
+        <div class="section-head">
+          <h2 class="section-title">三、四大建築特色配對練習</h2>
+          <span class="hint-chip">先點建築，再點對應比喻</span>
+        </div>
+        <div class="match-topbar">
+          <span class="match-status" id="matchStatus">配對進度：0 / 4 組完成</span>
+          <button type="button" class="action-btn btn-secondary" onclick="resetMatchGame()">重新配對</button>
+        </div>
+        <div class="match-board">
+          <div>
+            <p class="match-col-title">① 建築名稱</p>
+            <div class="match-stack" id="matchLeftCol"></div>
+          </div>
+          <div>
+            <p class="match-col-title">② 課文中的比喻與特色</p>
+            <div class="match-stack" id="matchRightCol"></div>
+          </div>
+        </div>
+        <div class="match-feedback" id="matchFeedback">
+          請先點選左側的一座建築，再點選右側對應的比喻與特色。
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">四、生字部首、易錯點與快問快答</h2>
+          <span class="hint-chip">點選生字切換說明</span>
+        </div>
+        <div class="char-pills" id="charPillsText"></div>
+        <div class="char-detail-box" id="charDetailBoxText"></div>
+
+        <!-- 生字部首與讀音快問快答 -->
+        <div class="drill-box" id="charDrillBox">
+          <div class="drill-header">
+            <h3 class="drill-title">⚡ 生字部首與讀音快問快答</h3>
+            <div class="toolbar-actions">
+              <span class="drill-score" id="drillScoreBadge">已答對：0 / 6 題</span>
+              <button type="button" class="action-btn btn-secondary" onclick="resetCharDrill()">再練一次</button>
+            </div>
+          </div>
+          <div id="charDrillList"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">五、精選成語、修辭句型與快問快答</h2>
+          <span class="hint-chip">期末考必考</span>
+        </div>
+        <div class="two-col">
+          <div class="mini-box">
+            <h3>精選四字成語</h3>
+            <ul>
+              <li><strong>奇思妙想</strong>：奇特而巧妙的想像與構思。</li>
+              <li><strong>獨樹一格</strong>：比喻風格獨特，自成一家。</li>
+              <li><strong>目瞪口呆</strong>：因吃驚或讚嘆而發愣說不出話（聖家堂雕刻）。</li>
+              <li><strong>目眩神迷</strong>：眼花迷亂、心神迷醉（彩繪玻璃光影）。</li>
+            </ul>
+          </div>
+          <div class="mini-box">
+            <h3>修辭與句型</h3>
+            <ul>
+              <li><strong>譬喻（明喻）</strong>：「灰白石柱（本體）<strong>如</strong>（喻詞）參天巨木（喻體）」。</li>
+              <li><strong>轉化</strong>：「彩色大蜥蜴朝著遊客<strong>張牙舞爪</strong>」，賦予生動神態與動作。</li>
+              <li><strong>遞進複句</strong>：「<strong>不僅</strong>造型獨特，<strong>還</strong>充滿精細又生動的雕刻。」</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 新增：成語與修辭快問快答 -->
+        <div class="drill-box" id="rhetoricDrillBox">
+          <div class="drill-header">
+            <h3 class="drill-title">⚡ 成語與修辭快問快答（譬喻・轉化・遞進）</h3>
+            <div class="toolbar-actions">
+              <span class="drill-score" id="rhetoricScoreBadge">已答對：0 / 6 題</span>
+              <button type="button" class="action-btn btn-secondary" onclick="resetRhetoricDrill()">再練一次</button>
+            </div>
+          </div>
+          <div id="rhetoricDrillList"></div>
+        </div>
+      </div>
+
+      <div class="cta-quiz-bar">
+        <div>
+          <strong>看熟課文重點與完成練習了嗎？</strong>
+          <div style="font-size:0.92rem;color:var(--ink-muted);">可以到「上半部複習」做暖身隨堂測驗，或直接前往「考試測驗」挑戰 20 題！</div>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="action-btn btn-secondary" onclick="switchTab('upper-review')">前往上半部複習</button>
+          <button type="button" class="action-btn btn-primary" onclick="switchTab('quiz')">前往考試測驗 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分頁二：上半部複習 -->
+    <section class="tab-panel" id="panel-upper-review" role="tabpanel" aria-labelledby="tab-upper-review">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">一、上半部核心靈魂與複習地圖</h2>
+          <span class="hint-chip">大自然的曲線</span>
+        </div>
+        <div class="soul-banner">
+          <strong>核心靈魂：大自然的曲線</strong><br>
+          靈感來源：<strong>樹木、貝殼、海浪、昆蟲翅膀</strong>｜建築特色：<strong>圓弧流動的線條、豐富生命力</strong>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-box">
+            <span class="flow-num">地圖 1 ✓</span>
+            <h3>四大經典建築與特色</h3>
+            <p>米拉之家、巴特羅之家、奎爾公園、聖家堂。</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-num">地圖 2 ✓</span>
+            <h3>生字難字與形近字</h3>
+            <p>褐（衣部）、參（彡底）、眩（目部）、囪（ㄘㄨㄥ）。</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-num">地圖 3 ✓</span>
+            <h3>課文精選詞語與成語</h3>
+            <p>目瞪口呆、目眩神迷、奇思妙想、獨樹一格。</p>
+          </div>
+          <div class="flow-box">
+            <span class="flow-num">地圖 4 ✓</span>
+            <h3>精采修辭技巧</h3>
+            <p>譬喻（明喻）、轉化（擬人）、遞進複句（不僅……還……）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">二、上半部暖身隨堂測驗</h2>
+          <span class="hint-chip">點選選項立即核對</span>
+        </div>
+        <div id="warmupList"></div>
+      </div>
+
+      <div class="cta-quiz-bar">
+        <div>
+          <strong>暖身測驗都答對了嗎？</strong>
+          <div style="font-size:0.92rem;color:var(--ink-muted);">準備好就切換到「考試測驗」分頁，完成 20 題完整模擬考！</div>
+        </div>
+        <button type="button" class="action-btn btn-primary" onclick="switchTab('quiz')">開始 20 題考試測驗 →</button>
+      </div>
+    </section>
+
+    <!-- 分頁三：考試測驗 -->
+    <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="status-bar">
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progressText">作答進度：0 / 20 題</span>
+            <span id="liveScoreText">目前答對：0 題</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="action-btn btn-secondary" id="filterWrongBtn" onclick="toggleWrongOnly()">只看錯題</button>
+          <button type="button" class="action-btn btn-secondary" onclick="resetQuiz()">重新作答</button>
+          <button type="button" class="action-btn btn-primary" onclick="gradeQuiz()">看總成績</button>
+        </div>
+      </div>
+
+      <section class="score-card" id="scoreCard" aria-live="polite">
+        <div class="score-top">
+          <div>
+            <div class="score-num" id="finalScore">0 <span>分</span></div>
+            <p class="score-msg" id="scoreComment"></p>
+            <p class="score-sub" id="scoreDetail"></p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="action-btn btn-secondary" onclick="scrollToFirstWrong()">跳到第一題錯題</button>
+            <button type="button" class="action-btn btn-primary" onclick="resetQuiz()">再考一次</button>
+          </div>
+        </div>
+      </section>
+
+      <main class="quiz-list" id="quizList"></main>
+
+      <div class="bottom-submit">
+        <button type="button" class="action-btn btn-submit-lg" onclick="gradeQuiz()">完成作答，計算總成績與解析</button>
+        <button type="button" class="action-btn btn-secondary" onclick="resetQuiz()">全部清除重寫</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const ARCHITECTURES = [
+      {
+        id: "mila",
+        name: "米拉之家",
+        tag: "波浪曲線",
+        img: "https://upload.wikimedia.org/wikipedia/commons/d/de/Casa_Mil%C3%A0%2C_general_view.jpg?utm_source=zh.wikipedia.org&utm_campaign=index&utm_content=original",
+        alt: "米拉之家外觀與波浪狀牆面",
+        clue: "提示：波浪牆面、鐵欄杆、屋頂煙囪（點卡看詳情）",
+        detail: "波浪狀牆面像「<strong>大海怪</strong>」，陽台鐵欄杆像「<strong>海帶</strong>」，屋頂造型奇特的煙囪則像「<strong>外星人</strong>」。",
+        matchText: "波浪牆面像「大海怪」，鐵欄杆像「海帶」，煙囪像「外星人」"
+      },
+      {
+        id: "batllo",
+        name: "巴特羅之家",
+        tag: "恐龍與巨龍",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Casa_Batllo_Overview_Barcelona_Spain_cut.jpg/1280px-Casa_Batllo_Overview_Barcelona_Spain_cut.jpg?utm_source=zh.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+        alt: "巴特羅之家外觀與彩色屋頂",
+        clue: "提示：柱子造型、五彩磁磚屋頂（點卡看詳情）",
+        detail: "柱子像「<strong>恐龍骨頭</strong>」，屋頂鋪滿五彩磁磚，宛如「<strong>巨龍身上的鱗片</strong>」。",
+        matchText: "柱子像「恐龍骨頭」，五彩磁磚屋頂像「巨龍身上的鱗片」"
+      },
+      {
+        id: "guell",
+        name: "奎爾公園",
+        tag: "童話奇景",
+        img: "https://yukigo.tw/wp-content/uploads/pixnet/1490879794-2838446646.jpg",
+        alt: "奎爾公園彩色馬賽克蜥蜴與建築",
+        clue: "提示：可愛小屋、彩色馬賽克動物（點卡看詳情）",
+        detail: "有童話般的「<strong>薑餅屋</strong>」，還有朝著遊客「<strong>張牙舞爪</strong>」的「<strong>彩色大蜥蜴</strong>」。",
+        matchText: "有可愛的「薑餅屋」，以及朝遊客張牙舞爪的「彩色大蜥蜴」"
+      },
+      {
+        id: "sagrada",
+        name: "聖家堂",
+        tag: "光影與巨木",
+        img: "https://travelwithmiya.com/wp-content/uploads/2021/12/sagrada-familia-16-768x1024.jpg",
+        alt: "聖家堂高聳尖塔與立面雕刻",
+        clue: "提示：灰白石柱、彩繪玻璃（點卡看詳情）",
+        detail: "走進聖堂可見灰白石柱如「<strong>參天巨木</strong>」，彩繪玻璃透出令人「<strong>目眩神迷</strong>」的奇幻光影。",
+        matchText: "灰白石柱如「參天巨木」，彩繪玻璃透出令人「目眩神迷」的光影"
+      }
+    ];
+
+    const CHAR_NOTES = [
+      {
+        ch: "褐（ㄏㄜˋ）",
+        radical: "衣部（衤）",
+        tip: "不是「日」部！原意指粗布衣服，引申為茶褐色（如：褐色的牆面）。"
+      },
+      {
+        ch: "參（ㄘㄢ）",
+        radical: "厶部（下方為「彡」）",
+        tip: "字形上方是「厶」，中間三橫叉，最下方是「彡」（三個撇），不是「木」字底；在「巨木參天」中讀作 ㄘㄢ。"
+      },
+      {
+        ch: "眩（ㄒㄩㄢˋ）",
+        radical: "目部",
+        tip: "指眼睛昏花迷亂（如：目眩神迷）；注意和「炫耀」的「炫」（火部）區分。"
+      },
+      {
+        ch: "囪（ㄘㄨㄥ）",
+        radical: "囗部",
+        tip: "「煙囪」的「囪」讀作平舌音 ㄘㄨㄥ，不要誤讀成 ㄊㄨㄥ。"
+      },
+      {
+        ch: "欄（ㄌㄢˊ）",
+        radical: "木部",
+        tip: "「欄杆」的「欄」是「木」部，不要寫成手部。"
+      },
+      {
+        ch: "鱗（ㄌㄧㄣˊ）",
+        radical: "魚部",
+        tip: "「鱗片」的「鱗」是「魚」部，右邊部件是「粦」（ㄌㄧㄣˊ），不是米部。"
+      },
+      {
+        ch: "蜥蜴（ㄒㄧ ㄧˋ）",
+        radical: "虫部",
+        tip: "「蜥」與「蜴」兩個字都是「虫」部，「蜴」讀作 ㄧˋ。"
+      }
+    ];
+
+    const CHAR_DRILL_QUESTIONS = [
+      {
+        type: "讀音快答",
+        q: "「煙囪」的「囪」正確注音是什麼？",
+        options: ["ㄘㄨㄥ", "ㄊㄨㄥ", "ㄔㄨㄥ"],
+        answer: 0,
+        exp: "「煙囪」的「囪」讀作平舌音 ㄘㄨㄥ，別讀成 ㄊㄨㄥ 喔！"
+      },
+      {
+        type: "部首快答",
+        q: "「褐色」的「褐」屬於哪一個部首？",
+        options: ["日部", "衣部（衤）", "心部"],
+        answer: 1,
+        exp: "「褐」是「衣」部（衤），原本與粗布衣服有關，不是「日」部。"
+      },
+      {
+        type: "部首快答",
+        q: "「目眩神迷」的「眩」是什麼部首？",
+        options: ["目部", "火部", "言部"],
+        answer: 0,
+        exp: "「眩」是「目」部，指眼睛昏花迷亂；「炫耀」的「炫」才是火部。"
+      },
+      {
+        type: "字形快答",
+        q: "「巨木參天」的「參」，最下方是什麼部件？",
+        options: ["木字底", "彡（三個撇）", "心字底"],
+        answer: 1,
+        exp: "「參」上方是「厶」，中間三橫叉，最下方是「彡」（三個撇），不是木字底。"
+      },
+      {
+        type: "部首快答",
+        q: "「鱗片」的「鱗」是什麼部首？",
+        options: ["米部", "虫部", "魚部"],
+        answer: 2,
+        exp: "「鱗」是「魚」部，右邊部件是「粦」（ㄌㄧㄣˊ）。"
+      },
+      {
+        type: "讀音快答",
+        q: "「蜥蜴」的「蜴」正確注音是什麼？",
+        options: ["ㄧˋ", "ㄧㄤˊ", "ㄊㄧˋ"],
+        answer: 0,
+        exp: "「蜥蜴」讀作 ㄒㄧ ㄧˋ，兩個字都是「虫」部。"
+      }
+    ];
+
+    const RHETORIC_DRILL_QUESTIONS = [
+      {
+        type: "修辭辨析",
+        q: "「灰白石柱如參天巨木」屬於哪一種修辭？",
+        options: ["譬喻（明喻）", "轉化", "遞進複句"],
+        answer: 0,
+        exp: "用「如」當喻詞，把「灰白石柱」比作「參天巨木」，屬於譬喻中的明喻。"
+      },
+      {
+        type: "修辭辨析",
+        q: "「彩色大蜥蜴朝著遊客張牙舞爪」運用了哪一種修辭？",
+        options: ["譬喻（明喻）", "轉化", "遞進複句"],
+        answer: 1,
+        exp: "讓彩色磁磚大蜥蜴做出「張牙舞爪」的動作與神態，屬於轉化修辭。"
+      },
+      {
+        type: "句型辨析",
+        q: "「高第的作品不僅造型獨特，還充滿豐富的生命力。」屬於哪一種句型？",
+        options: ["譬喻（明喻）", "轉化", "遞進複句（不僅……還……）"],
+        answer: 2,
+        exp: "使用「不僅……還……」連接前後句，表示語意一層更進一層，是遞進複句。"
+      },
+      {
+        type: "成語運用",
+        q: "看到聖家堂令人驚嘆的精細雕刻，一時發愣說不出話，最適合用哪個成語？",
+        options: ["目瞪口呆", "獨樹一格", "奇思妙想"],
+        answer: 0,
+        exp: "「目瞪口呆」形容因吃驚或讚嘆而睜大眼睛、發愣說不出話。"
+      },
+      {
+        type: "成語運用",
+        q: "聖家堂的彩繪玻璃透出奇幻光影，讓人看得眼花迷亂、心神迷醉，最適合用哪個成語？",
+        options: ["奇思妙想", "目眩神迷", "獨樹一格"],
+        answer: 1,
+        exp: "「目眩神迷」形容眼花迷亂、心神迷醉。"
+      },
+      {
+        type: "成語運用",
+        q: "高第從大自然汲取靈感，蓋出與眾不同的建築，自成一家，最適合用哪個成語？",
+        options: ["目瞪口呆", "目眩神迷", "獨樹一格"],
+        answer: 2,
+        exp: "「獨樹一格」比喻風格獨特，自成一家。"
+      }
+    ];
+
+    const WARMUP_QUESTIONS = [
+      {
+        q: "暖身 1：課文中提到的四座建築，哪一座的屋頂用五彩磁磚拼貼，被作者形容為「巨龍身上的鱗片」？",
+        options: ["A. 米拉之家", "B. 奎爾公園", "C. 巴特羅之家"],
+        answer: 2,
+        note: "正確答案是 C. 巴特羅之家！柱子像恐龍骨頭，屋頂五彩磁磚如巨龍身上的鱗片。"
+      },
+      {
+        q: "暖身 2：課文中「巨木參天」的「參」，以及「褐色的牆面」的「褐」，下列哪一組字形或部首正確？",
+        options: [
+          "A. 「褐」是「日」部，右邊是「曷」",
+          "B. 「褐」是「衣」部；「參」底下是三個「撇」（彡）",
+          "C. 「參」底下是「木」字底"
+        ],
+        answer: 1,
+        note: "正確答案是 B！「褐」屬衣部（衤），「參」下方是三撇（彡）。"
+      },
+      {
+        q: "暖身 3：下列成語意思何者最正確？",
+        options: [
+          "A. 「目眩神迷」形容因生氣而瞪大雙眼發愣",
+          "B. 「目瞪口呆」形容景色過於美麗令人心神迷醉",
+          "C. 「獨樹一格」形容風格獨特，自成一家"
+        ],
+        answer: 2,
+        note: "正確答案是 C！「獨樹一格」指自成一種獨特風格。"
+      },
+      {
+        q: "暖身 4：「灰白石柱如參天巨木」運用了哪一種修辭？",
+        options: [
+          "A. 轉化修辭（把石柱擬人化）",
+          "B. 設問修辭（自問自答）",
+          "C. 譬喻修辭（用「如」連結本體與喻體，是明喻）"
+        ],
+        answer: 2,
+        note: "正確答案是 C！用「如」作為喻詞，把「灰白石柱」比作「參天巨木」，屬於明喻。"
+      }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        cat: "一、國字注音與形音義",
+        q: "下列哪一組「 」中的注音完全正確？",
+        options: [
+          "煙「囪」：ㄊㄨㄥ／「褐」色：ㄏㄜˋ",
+          "煙「囪」：ㄘㄨㄥ／「褐」色：ㄏㄜˋ",
+          "蜥「蜴」：ㄧㄤˊ／「鱗」片：ㄌㄧㄣˊ",
+          "蜥「蜴」：ㄧˋ／「鱗」片：ㄌㄧㄥˊ"
+        ],
+        answer: 1,
+        explain: "「煙囪」的「囪」讀作平舌音 ㄘㄨㄥ；「褐色」的「褐」讀作 ㄏㄜˋ；「蜥蜴」的「蜴」讀作 ㄧˋ；「鱗片」的「鱗」讀作 ㄌㄧㄣˊ。"
+      },
+      {
+        id: 2,
+        cat: "一、國字注音與形音義",
+        q: "關於「褐」與「眩」的字形與部首，下列哪一項敘述正確？",
+        options: [
+          "「褐」是「日」部，右邊是「曷」",
+          "「褐」是「衣」部（衤），原意與粗布衣服有關",
+          "「眩」是「火」部，和「炫耀」的「炫」部首相同",
+          "「眩」是「心」部，表示內心感到困惑"
+        ],
+        answer: 1,
+        explain: "「褐」是「衣」部（衤），原本指粗布衣服，引申為茶褐色；「眩」是「目」部，指眼花迷亂。"
+      },
+      {
+        id: 3,
+        cat: "一、國字注音與形音義",
+        q: "「巨木參天」的「參」字結構，下列哪一個說明正確？",
+        options: [
+          "上方是「厶」，最下方是「木」字底",
+          "上方是「厶」，中間三橫叉，最下方是「彡」（三個撇）",
+          "上方是「大」，最下方是「彡」（三個撇）",
+          "讀作「ㄕㄣ」，和「人參」的讀音相同"
+        ],
+        answer: 1,
+        explain: "「參」上方是「厶」，中間三橫叉，最下方是「彡」（三個撇），不是「木」字底；此處讀作 ㄘㄢ。"
+      },
+      {
+        id: 4,
+        cat: "一、國字注音與形音義",
+        q: "下列詞語中，哪一個字沒有寫錯字？",
+        options: [
+          "屋頂的鐵「欄」杆，像海帶一樣飄動",
+          "彩色大「蜥蜴」張牙舞爪，非常可愛",
+          "牆壁上有「褐」色的波浪紋路",
+          "以上皆正確，沒有錯字"
+        ],
+        answer: 3,
+        explain: "三個選項的用字都正確：「欄」為木部、「蜥蜴」皆為虫部、「褐」為衣部。"
+      },
+      {
+        id: 5,
+        cat: "一、國字注音與形音義",
+        q: "「鱗片」的「鱗」是什麼部首？右邊的部件是什麼？",
+        options: [
+          "「米」部；右邊是「粦」",
+          "「魚」部；右邊是「粦」",
+          "「魚」部；右邊是「粼」",
+          "「虫」部；右邊是「磷」"
+        ],
+        answer: 1,
+        explain: "「鱗」字部首是「魚」部，右邊的部件是「粦」。"
+      },
+      {
+        id: 6,
+        cat: "一、國字注音與形音義",
+        q: "下列哪一組字的「部首」完全相同？",
+        options: [
+          "褐、欄、眩",
+          "蜥、蜴、參",
+          "蜥、蜴、蟲",
+          "褐、衫、被"
+        ],
+        answer: 3,
+        explain: "「褐、衫、被」都是「衣」部（衤）。"
+      },
+      {
+        id: 7,
+        cat: "二、成語與詞語理解",
+        q: "走進聖家堂，看到精細又生動的雕刻，讓人忍不住睜大眼睛、發愣說不出話。這可以用哪一個成語形容？",
+        options: [
+          "獨樹一格",
+          "目瞪口呆",
+          "奇思妙想",
+          "畫蛇添足"
+        ],
+        answer: 1,
+        explain: "「目瞪口呆」形容因吃驚或讚嘆而睜大眼睛、發愣說不出話。"
+      },
+      {
+        id: 8,
+        cat: "二、成語與詞語理解",
+        q: "聖家堂的彩繪玻璃透出奇幻光影，讓人看得眼花迷亂、心神迷醉。最適合用哪一個成語形容？",
+        options: [
+          "目眩神迷",
+          "掩耳盜鈴",
+          "守株待兔",
+          "井底之蛙"
+        ],
+        answer: 0,
+        explain: "「目眩神迷」指眼花迷亂、心神迷醉，用來形容彩繪玻璃的光影變化。"
+      },
+      {
+        id: 9,
+        cat: "二、成語與詞語理解",
+        q: "高第把大自然的元素融入建築，創造出與眾不同的風格，自成一家。這最符合哪一個成語的意思？",
+        options: [
+          "獨樹一格",
+          "亡羊補牢",
+          "盲人摸象",
+          "刻舟求劍"
+        ],
+        answer: 0,
+        explain: "「獨樹一格」比喻風格獨特，自成一家。"
+      },
+      {
+        id: 10,
+        cat: "二、成語與詞語理解",
+        q: "關於「奇思妙想」的意思，下列哪一項最貼切？",
+        options: [
+          "毫無根據的胡思亂想",
+          "奇特而巧妙的想像與構思",
+          "害怕困難而不敢行動",
+          "照著別人的樣子完全模仿"
+        ],
+        answer: 1,
+        explain: "「奇思妙想」是指奇特而巧妙的想像與構思。"
+      },
+      {
+        id: 11,
+        cat: "二、成語與詞語理解",
+        q: "下列哪一個詞語的解釋「錯誤」？",
+        options: [
+          "「波浪」：像水波起伏的樣子",
+          "「生動」：活潑有生命力，不死板",
+          "「目眩神迷」：因為生氣而瞪大雙眼發愣",
+          "「精細」：精密細緻"
+        ],
+        answer: 2,
+        explain: "「目眩神迷」是眼花迷亂、心神迷醉；「瞪大雙眼發愣」是「目瞪口呆」。"
+      },
+      {
+        id: 12,
+        cat: "三、修辭與句型練習",
+        q: "「灰白石柱如參天巨木」這句話運用了哪一種修辭？",
+        options: [
+          "轉化（擬人）",
+          "譬喻（明喻）",
+          "設問",
+          "誇飾"
+        ],
+        answer: 1,
+        explain: "用「如」作喻詞，將「灰白石柱」比作「參天巨木」，屬於「明喻」。"
+      },
+      {
+        id: 13,
+        cat: "三、修辭與句型練習",
+        q: "在「灰白石柱如參天巨木」中，「參天巨木」是什麼？",
+        options: [
+          "本體",
+          "喻詞",
+          "喻體",
+          "狀聲詞"
+        ],
+        answer: 2,
+        explain: "「灰白石柱」是本體，「如」是喻詞，「參天巨木」是喻體。"
+      },
+      {
+        id: 14,
+        cat: "三、修辭與句型練習",
+        q: "「彩色大蜥蜴朝著遊客張牙舞爪」運用了什麼技巧，讓建築物顯得活靈活現？",
+        options: [
+          "譬喻修辭，把蜥蜴比喻成遊客",
+          "轉化修辭，賦予景物生動的神態與動作",
+          "摹寫修辭，描寫酸甜苦辣的味道",
+          "映襯修辭，用黑白對比凸顯顏色"
+        ],
+        answer: 1,
+        explain: "運用「張牙舞爪」描寫神態與動作，屬於轉化修辭。"
+      },
+      {
+        id: 15,
+        cat: "三、修辭與句型練習",
+        q: "「高第的建築＿＿造型獨特，＿＿充滿精細又生動的雕刻。」空格中最適合填入哪一組關聯詞？",
+        options: [
+          "雖然……但是……",
+          "不僅……還……",
+          "因為……所以……",
+          "只要……就……"
+        ],
+        answer: 1,
+        explain: "「不僅……還……」表示遞進關係，後句語意比前句更進一層。"
+      },
+      {
+        id: 16,
+        cat: "四、課文內容與建築特色",
+        q: "高第在設計建築時，最主要的靈感來源是什麼？",
+        options: [
+          "大自然（如樹木、貝殼、海浪、昆蟲翅膀等）",
+          "幾何尺規畫出的方正直線",
+          "科幻電影裡的太空船",
+          "古代的城堡城牆"
+        ],
+        answer: 0,
+        explain: "高第從樹木、貝殼、海浪、昆蟲翅膀等大自然事物汲取靈感。"
+      },
+      {
+        id: 17,
+        cat: "四、課文內容與建築特色",
+        q: "哪一座建築物有波浪狀牆面，鐵欄杆像海帶，屋頂上的煙囪造型奇特像外星人？",
+        options: [
+          "巴特羅之家",
+          "米拉之家",
+          "奎爾公園",
+          "聖家堂"
+        ],
+        answer: 1,
+        explain: "「米拉之家」具有波浪牆面、海帶欄杆與外星人煙囪。"
+      },
+      {
+        id: 18,
+        cat: "四、課文內容與建築特色",
+        q: "哪一座建築物的柱子像「恐龍骨頭」，屋頂用五彩磁磚拼貼，像「巨龍身上的鱗片」？",
+        options: [
+          "米拉之家",
+          "奎爾公園",
+          "巴特羅之家",
+          "聖家堂"
+        ],
+        answer: 2,
+        explain: "「巴特羅之家」有恐龍骨頭般的柱子與巨龍鱗片般的屋頂。"
+      },
+      {
+        id: 19,
+        cat: "四、課文內容與建築特色",
+        q: "在「奎爾公園」中，可以看到下列哪一種景物？",
+        options: [
+          "可愛的薑餅屋與彩色大蜥蜴",
+          "灰白石柱如參天巨木",
+          "波浪牆面與大海怪",
+          "恐龍骨頭般的柱子"
+        ],
+        answer: 0,
+        explain: "「奎爾公園」有薑餅屋與彩色大蜥蜴。"
+      },
+      {
+        id: 20,
+        cat: "四、課文內容與建築特色",
+        q: "讀完這課後，作者對高第表達了什麼樣的敬佩與感動？",
+        options: [
+          "佩服他總是照著傳統規定蓋房子",
+          "讚嘆他的奇思妙想，更佩服他對建築作品的投入與堅持",
+          "覺得他只重視外觀，不在乎細節",
+          "認為建築物越簡單越好，不需要想像力"
+        ],
+        answer: 1,
+        explain: "課文主旨讚嘆高第的奇思妙想，並敬佩他對作品的投入與堅持。"
+      }
+    ];
+
+    const LABELS = ["(A)", "(B)", "(C)", "(D)"];
+    const userAnswers = Array(QUESTIONS.length).fill(null);
+    const warmupAnswers = Array(WARMUP_QUESTIONS.length).fill(null);
+    const charDrillAnswers = Array(CHAR_DRILL_QUESTIONS.length).fill(null);
+    const rhetoricDrillAnswers = Array(RHETORIC_DRILL_QUESTIONS.length).fill(null);
+    let showWrongOnly = false;
+    let activeCharIdx = 0;
+
+    let selectedLeftId = null;
+    let matchedIds = new Set();
+    let shuffledRightItems = [];
+    let matchFeedbackState = { type: "", text: "請先點選左側的一座建築，再點選右側對應的比喻與特色。" };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function initMatchGame() {
+      selectedLeftId = null;
+      matchedIds = new Set();
+      shuffledRightItems = shuffleArray(ARCHITECTURES);
+      matchFeedbackState = {
+        type: "",
+        text: "請先點選左側的一座建築，再點選右側對應的比喻與特色。"
+      };
+      renderMatchGame();
+    }
+
+    function renderMatchGame() {
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+      const statusEl = document.getElementById("matchStatus");
+      const fbEl = document.getElementById("matchFeedback");
+
+      statusEl.textContent = `配對進度：${matchedIds.size} / ${ARCHITECTURES.length} 組完成`;
+
+      leftCol.innerHTML = "";
+      ARCHITECTURES.forEach((arch) => {
+        const isMatched = matchedIds.has(arch.id);
+        const isSelected = selectedLeftId === arch.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-btn";
+        btn.id = `match-left-${arch.id}`;
+        if (isMatched) btn.classList.add("matched");
+        else if (isSelected) btn.classList.add("selected");
+        btn.disabled = isMatched;
+
+        btn.innerHTML = `
+          <span>${arch.name}</span>
+          ${isMatched ? `<span class="match-badge">已配對 ✓</span>` : `<span>${isSelected ? "已選取" : "點選"}</span>`}
+        `;
+        btn.onclick = () => {
+          if (isMatched) return;
+          selectedLeftId = selectedLeftId === arch.id ? null : arch.id;
+          matchFeedbackState = {
+            type: "",
+            text: selectedLeftId
+              ? `已選取「${arch.name}」，請點選右側對應的比喻與特色。`
+              : "請先點選左側的一座建築，再點選右側對應的比喻與特色。"
+          };
+          renderMatchGame();
+        };
+        leftCol.appendChild(btn);
+      });
+
+      rightCol.innerHTML = "";
+      shuffledRightItems.forEach((arch) => {
+        const isMatched = matchedIds.has(arch.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-btn";
+        btn.id = `match-right-${arch.id}`;
+        if (isMatched) btn.classList.add("matched");
+        btn.disabled = isMatched;
+
+        btn.innerHTML = `
+          <span>${arch.matchText}</span>
+          ${isMatched ? `<span class="match-badge">${arch.name}</span>` : ""}
+        `;
+        btn.onclick = () => {
+          if (isMatched) return;
+          if (!selectedLeftId) {
+            matchFeedbackState = {
+              type: "err",
+              text: "先點選左側的「建築名稱」，再點選右側的比喻與特色喔！"
+            };
+            renderMatchGame();
+            return;
+          }
+
+          if (selectedLeftId === arch.id) {
+            matchedIds.add(arch.id);
+            const matchedArch = ARCHITECTURES.find((a) => a.id === arch.id);
+            selectedLeftId = null;
+            if (matchedIds.size === ARCHITECTURES.length) {
+              matchFeedbackState = {
+                type: "ok",
+                text: "太厲害了！四大經典建築與比喻全部配對完成 🎉"
+              };
+            } else {
+              matchFeedbackState = {
+                type: "ok",
+                text: `配對成功！「${matchedArch.name}」就是：${matchedArch.matchText}。`
+              };
+            }
+          } else {
+            const chosenLeft = ARCHITECTURES.find((a) => a.id === selectedLeftId);
+            matchFeedbackState = {
+              type: "err",
+              text: `這組還不太對喔！想想看「${chosenLeft ? chosenLeft.name : "這座建築"}」的特色是什麼，再試一次！`
+            };
+            renderMatchGame();
+            const wrongRightBtn = document.getElementById(`match-right-${arch.id}`);
+            if (wrongRightBtn) {
+              wrongRightBtn.classList.add("shake");
+              setTimeout(() => wrongRightBtn.classList.remove("shake"), 450);
+            }
+            return;
+          }
+          renderMatchGame();
+        };
+        rightCol.appendChild(btn);
+      });
+
+      fbEl.className = "match-feedback" + (matchFeedbackState.type ? ` ${matchFeedbackState.type}` : "");
+      fbEl.textContent = matchFeedbackState.text;
+    }
+
+    function resetMatchGame() {
+      initMatchGame();
+    }
+
+    function switchTab(tabName) {
+      const tabs = [
+        { key: "text-review", btnId: "tab-text-review", panelId: "panel-text-review" },
+        { key: "upper-review", btnId: "tab-upper-review", panelId: "panel-upper-review" },
+        { key: "quiz", btnId: "tab-quiz", panelId: "panel-quiz" }
+      ];
+
+      tabs.forEach((t) => {
+        const isCurrent = t.key === tabName;
+        const btn = document.getElementById(t.btnId);
+        const panel = document.getElementById(t.panelId);
+        btn.classList.toggle("active", isCurrent);
+        btn.setAttribute("aria-selected", String(isCurrent));
+        panel.classList.toggle("active", isCurrent);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderArchitectures() {
+      const grid = document.getElementById("archGridText");
+      grid.innerHTML = "";
+      ARCHITECTURES.forEach((arch) => {
+        const card = document.createElement("div");
+        card.className = "arch-card";
+        card.innerHTML = `
+          <img class="arch-photo" src="${arch.img}" alt="${arch.alt}" loading="lazy" />
+          <div class="arch-body">
+            <div class="arch-name">
+              <span>${arch.name}</span>
+              <span class="arch-tag">${arch.tag}</span>
+            </div>
+            <p class="arch-clue">${arch.clue}</p>
+            <div class="arch-detail">${arch.detail}</div>
+          </div>
+        `;
+        card.onclick = () => card.classList.toggle("revealed");
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCharNotes() {
+      const pills = document.getElementById("charPillsText");
+      const box = document.getElementById("charDetailBoxText");
+      pills.innerHTML = "";
+
+      CHAR_NOTES.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "char-pill" + (idx === activeCharIdx ? " active" : "");
+        btn.textContent = item.ch;
+        btn.onclick = () => {
+          activeCharIdx = idx;
+          renderCharNotes();
+        };
+        pills.appendChild(btn);
+      });
+
+      const current = CHAR_NOTES[activeCharIdx];
+      box.innerHTML = `
+        <h3>${current.ch}｜部首：${current.radical}</h3>
+        <p>${current.tip}</p>
+      `;
+    }
+
+    function renderCharDrill() {
+      const list = document.getElementById("charDrillList");
+      const badge = document.getElementById("drillScoreBadge");
+      list.innerHTML = "";
+
+      let correctCnt = 0;
+      CHAR_DRILL_QUESTIONS.forEach((dq, qIdx) => {
+        const picked = charDrillAnswers[qIdx];
+        if (picked === dq.answer) correctCnt++;
+
+        const card = document.createElement("div");
+        card.className = "drill-card";
+
+        const qEl = document.createElement("p");
+        qEl.className = "drill-q";
+        qEl.innerHTML = `<span class="drill-type">${dq.type}</span>${dq.q}`;
+
+        const optsEl = document.createElement("div");
+        optsEl.className = "drill-opts";
+
+        dq.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "drill-opt-btn";
+          btn.textContent = opt;
+
+          if (picked !== null) {
+            if (optIdx === dq.answer) {
+              btn.classList.add(picked === dq.answer ? "picked-ok" : "show-ans");
+            } else if (picked === optIdx) {
+              btn.classList.add("picked-err");
+            }
+          }
+
+          btn.onclick = () => {
+            charDrillAnswers[qIdx] = optIdx;
+            renderCharDrill();
+          };
+          optsEl.appendChild(btn);
+        });
+
+        const expEl = document.createElement("div");
+        expEl.className = "drill-exp" + (picked !== null ? " show" : "");
+        expEl.textContent = dq.exp;
+
+        card.append(qEl, optsEl, expEl);
+        list.appendChild(card);
+      });
+
+      badge.textContent = `已答對：${correctCnt} / ${CHAR_DRILL_QUESTIONS.length} 題`;
+    }
+
+    function resetCharDrill() {
+      for (let i = 0; i < charDrillAnswers.length; i++) {
+        charDrillAnswers[i] = null;
+      }
+      renderCharDrill();
+    }
+
+    function renderRhetoricDrill() {
+      const list = document.getElementById("rhetoricDrillList");
+      const badge = document.getElementById("rhetoricScoreBadge");
+      list.innerHTML = "";
+
+      let correctCnt = 0;
+      RHETORIC_DRILL_QUESTIONS.forEach((rq, qIdx) => {
+        const picked = rhetoricDrillAnswers[qIdx];
+        if (picked === rq.answer) correctCnt++;
+
+        const card = document.createElement("div");
+        card.className = "drill-card";
+
+        const qEl = document.createElement("p");
+        qEl.className = "drill-q";
+        qEl.innerHTML = `<span class="drill-type">${rq.type}</span>${rq.q}`;
+
+        const optsEl = document.createElement("div");
+        optsEl.className = "drill-opts";
+
+        rq.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "drill-opt-btn";
+          btn.textContent = opt;
+
+          if (picked !== null) {
+            if (optIdx === rq.answer) {
+              btn.classList.add(picked === rq.answer ? "picked-ok" : "show-ans");
+            } else if (picked === optIdx) {
+              btn.classList.add("picked-err");
+            }
+          }
+
+          btn.onclick = () => {
+            rhetoricDrillAnswers[qIdx] = optIdx;
+            renderRhetoricDrill();
+          };
+          optsEl.appendChild(btn);
+        });
+
+        const expEl = document.createElement("div");
+        expEl.className = "drill-exp" + (picked !== null ? " show" : "");
+        expEl.textContent = rq.exp;
+
+        card.append(qEl, optsEl, expEl);
+        list.appendChild(card);
+      });
+
+      badge.textContent = `已答對：${correctCnt} / ${RHETORIC_DRILL_QUESTIONS.length} 題`;
+    }
+
+    function resetRhetoricDrill() {
+      for (let i = 0; i < rhetoricDrillAnswers.length; i++) {
+        rhetoricDrillAnswers[i] = null;
+      }
+      renderRhetoricDrill();
+    }
+
+    function renderWarmup() {
+      const container = document.getElementById("warmupList");
+      container.innerHTML = "";
+
+      WARMUP_QUESTIONS.forEach((wq, qIdx) => {
+        const picked = warmupAnswers[qIdx];
+        const wrap = document.createElement("div");
+        wrap.className = "warmup-item";
+
+        const qEl = document.createElement("p");
+        qEl.className = "warmup-q";
+        qEl.textContent = wq.q;
+
+        const optsEl = document.createElement("div");
+        optsEl.className = "warmup-opts";
+
+        wq.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "warmup-btn";
+          btn.textContent = opt;
+
+          if (picked !== null) {
+            if (optIdx === wq.answer) btn.classList.add("correct");
+            else if (picked === optIdx) btn.classList.add("wrong");
+          }
+
+          btn.onclick = () => {
+            warmupAnswers[qIdx] = optIdx;
+            renderWarmup();
+          };
+          optsEl.appendChild(btn);
+        });
+
+        const noteEl = document.createElement("div");
+        noteEl.className = "warmup-note" + (picked !== null ? " show" : "");
+        noteEl.textContent = wq.note;
+
+        wrap.append(qEl, optsEl, noteEl);
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById("quizList");
+      list.innerHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const picked = userAnswers[idx];
+        const isAnswered = picked !== null;
+        const isCorrect = isAnswered && picked === item.answer;
+        const isWrong = isAnswered && picked !== item.answer;
+
+        if (showWrongOnly && !isWrong) return;
+
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `q-card-${idx}`;
+        if (isCorrect) card.classList.add("is-correct");
+        if (isWrong) card.classList.add("is-wrong");
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `<span class="q-num">第 ${item.id} 題・5 分</span><span class="q-cat">${item.cat}</span>`;
+
+        const title = document.createElement("h2");
+        title.className = "q-title";
+        title.textContent = item.q;
+
+        const optsBox = document.createElement("div");
+        optsBox.className = "options";
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          if (picked === optIdx) btn.classList.add("selected");
+          if (isAnswered && optIdx === item.answer) btn.classList.add("correct-choice");
+          if (isWrong && picked === optIdx) btn.classList.add("wrong-choice");
+
+          btn.innerHTML = `<span class="opt-tag">${LABELS[optIdx]}</span><span>${optText}</span>`;
+          btn.onclick = () => {
+            userAnswers[idx] = optIdx;
+            renderQuiz();
+          };
+          optsBox.appendChild(btn);
+        });
+
+        const exp = document.createElement("div");
+        exp.className = "explanation";
+        if (isAnswered) {
+          exp.classList.add("show", isCorrect ? "ok" : "err");
+          const verdict = isCorrect
+            ? `答對了！正確答案是 ${LABELS[item.answer]}。`
+            : `這題答錯囉！正確答案是 ${LABELS[item.answer]} ${item.options[item.answer]}。`;
+          exp.innerHTML = `<strong>${verdict}</strong><br>${item.explain}`;
+        }
+
+        card.append(meta, title, optsBox, exp);
+        list.appendChild(card);
+      });
+
+      if (showWrongOnly && list.children.length === 0) {
+        list.innerHTML = `<div class="q-card"><p class="q-title" style="margin:0;text-align:center;color:var(--ok-text);">太棒了！目前沒有答錯的題目 🎉</p></div>`;
+      }
+
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const answeredCount = userAnswers.filter((v) => v !== null).length;
+      const correctCount = userAnswers.filter((v, i) => v === QUESTIONS[i].answer).length;
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+
+      document.getElementById("progressText").textContent = `作答進度：${answeredCount} / ${QUESTIONS.length} 題`;
+      document.getElementById("liveScoreText").textContent = `目前答對：${correctCount} 題`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function gradeQuiz() {
+      const answeredCount = userAnswers.filter((v) => v !== null).length;
+      if (answeredCount < QUESTIONS.length) {
+        const proceed = confirm(`還有 ${QUESTIONS.length - answeredCount} 題尚未作答，確定現在就要看總成績嗎？`);
+        if (!proceed) return;
+      }
+
+      let correctCount = 0;
+      const wrongIndices = [];
+      userAnswers.forEach((ans, idx) => {
+        if (ans === QUESTIONS[idx].answer) {
+          correctCount++;
+        } else {
+          wrongIndices.push(idx + 1);
+        }
+      });
+
+      const score = correctCount * 5;
+      const scoreCard = document.getElementById("scoreCard");
+      document.getElementById("finalScore").innerHTML = `${score} <span>分 / 100 分</span>`;
+
+      let comment = "";
+      if (score === 100) {
+        comment = "滿分過關！你已經把高第的魔法建築與生字修辭完全掌握了！";
+      } else if (score >= 85) {
+        comment = "表現非常棒！再把錯的幾題看熟，期末考一定更穩！";
+      } else if (score >= 70) {
+        comment = "很不錯的起點！可以回到課文複習或上半部複習再看一次重點。";
+      } else {
+        comment = "別氣餒，先看詳解或回到前面的複習分頁熟悉一下，再挑戰一次！";
+      }
+
+      document.getElementById("scoreComment").textContent = comment;
+      document.getElementById("scoreDetail").textContent =
+        wrongIndices.length === 0
+          ? `全對（20 / 20 題）！`
+          : `答對 ${correctCount} 題、未全對 ${wrongIndices.length} 題（題號：第 ${wrongIndices.join("、")} 題）。`;
+
+      scoreCard.classList.add("show");
+      scoreCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      renderQuiz();
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById("filterWrongBtn");
+      btn.classList.toggle("active", showWrongOnly);
+      btn.textContent = showWrongOnly ? "顯示全部題目" : "只看錯題";
+      renderQuiz();
+    }
+
+    function scrollToFirstWrong() {
+      if (showWrongOnly) {
+        showWrongOnly = false;
+        const btn = document.getElementById("filterWrongBtn");
+        btn.classList.remove("active");
+        btn.textContent = "只看錯題";
+        renderQuiz();
+      }
+      const firstWrongIdx = userAnswers.findIndex((ans, idx) => ans !== QUESTIONS[idx].answer);
+      if (firstWrongIdx !== -1) {
+        const target = document.getElementById(`q-card-${firstWrongIdx}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function resetQuiz() {
+      for (let i = 0; i < userAnswers.length; i++) {
+        userAnswers[i] = null;
+      }
+      showWrongOnly = false;
+      const btn = document.getElementById("filterWrongBtn");
+      btn.classList.remove("active");
+      btn.textContent = "只看錯題";
+      document.getElementById("scoreCard").classList.remove("show");
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderArchitectures();
+    initMatchGame();
+    renderCharNotes();
+    renderCharDrill();
+    renderRhetoricDrill();
+    renderWarmup();
+    renderQuiz();
+  </script>
+</body>
+</html>
